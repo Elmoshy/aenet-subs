@@ -4,7 +4,4 @@ vless://92a188aa-2e86-4557-bd30-b2079a70f824@wdefrer.iddns.ir:2087?encryption=no
 vless://92a188aa-2e86-4557-bd30-b2079a70f824@r4rer3.iddns.ir:2087?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp&alpn=h2%2Chttp%2F1.1#🇩🇪Elmoshy-95Mbps
 vless://92a188aa-2e86-4557-bd30-b2079a70f824@yutrtgb.localip.ir:2087?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp&alpn=h2%2Chttp%2F1.1#🇩🇪Elmoshy-76Mbps
 vless://92a188aa-2e86-4557-bd30-b2079a70f824@94.103.168.62:2087?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp#🇩🇪Elmoshy-64Mbps
-vless://7b7eb5c3-dc0c-4003-ac34-1aabea0cbe30@5b1884b0c7.xorvia.ir:443?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp&flow=xtls-rprx-vision#🇸🇪Elmoshy-4Mbps
 vless://d5d738da-85e7-5ed0-fad0-491488c77ccf@46.62.152.237:8009?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp#🇩🇪Elmoshy-3Mbps
-vless://7b7eb5c3-dc0c-4016-ac34-1aabea0cbe30@9693b9f980.xorvia.ir:443?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp&flow=xtls-rprx-vision#🇧🇬Elmoshy-2Mbps
-vless://7b7eb5c3-dc0c-4008-ac34-1aabea0cbe30@357923c29b.xorvia.ir:443?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp&flow=xtls-rprx-vision#🇪🇸Elmoshy-1Mbps
