@@ -6,7 +6,7 @@ A ready-to-import V2Ray / V2RayNG subscription of VLESS nodes that were tested f
 - `nodes.txt` - the same nodes as plain `vless://` share links, one per line, for importing by hand or just looking at.
 - `README.md` - this file.
 
-The current list holds 11 nodes: 5 in Germany, 2 in Finland, and one each in the Netherlands, Switzerland, Sweden and the United Kingdom. All of them are VLESS. Both files are ordered fastest first, so the first line is the fastest node in the round.
+The current list holds 13 nodes: 6 in Germany, 3 in the Netherlands, and one each in France, Sweden, Spain and Bulgaria. All of them are VLESS over tcp, ws or grpc - transports every Xray 1.8.24 build supports - and 6 of them sit on port 443. Both files are ordered fastest first, so the first line is the fastest node in the round.
 
 ## Node names
 
@@ -27,6 +27,8 @@ Candidates come from public subscription sources. They are filtered by country f
 3. The exit IP is read through the tunnel and checked against a geo-IP source, so a node only stays in the list if it really exits in Europe.
 
 The survivors are then re-measured one at a time, so the numbers are not distorted by parallel testing. The speed in the node name is that final measured throughput.
+
+Only tcp, ws and grpc transports are accepted. xhttp/splithttp, kcp, quic and other exotic transports are dropped, because the Xray 1.8.24 core that most V2RayNG builds ship does not support them. Port 443 is preferred, then 8443/2087/2083, and among nodes whose speeds are within a couple of Mbps of each other the 443 and ws/grpc ones come first, since they look like ordinary HTTPS traffic and survive DPI better than a random high port.
 
 Trojan nodes did not pass this variant. With the same SNI override and `allowInsecure` settings, every Trojan candidate failed the transfer test, so the list is VLESS only.
 
