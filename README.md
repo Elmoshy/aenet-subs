@@ -6,9 +6,9 @@ A ready-to-import V2Ray / V2RayNG subscription of VLESS nodes that were tested f
 - `nodes.txt` - the same nodes as plain `vless://` share links, one per line, for importing by hand or just looking at.
 - `README.md` - this file.
 
-The current list holds 8 nodes: 6 in Germany, one in France and one in Canada. All of them are VLESS over tcp, the transport every Xray 1.8.24 build supports, and 3 of them sit on port 443. Both files are ordered fastest first, so the first line is the fastest node in the round.
+The current list holds 10 nodes: 7 in Germany, one in Sweden, one in France and one in Canada. All are VLESS, with seven using tcp and three using ws, both supported by Xray 1.8.24. Six sit on port 443. Both files are ordered fastest first, so the first line is the fastest node in the round.
 
-All 8 were re-tested end to end on 2026-12-21 and all 8 were still alive: every one came up on Xray 1.8.24 and carried a real HTTPS request through.
+All 10 were re-tested end to end on 2026-12-21 and all 10 passed: every one came up on Xray 1.8.24, carried a real HTTPS request through, and passed the AI-service checks below.
 
 ## Node names
 

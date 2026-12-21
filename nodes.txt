@@ -1,8 +1,10 @@
 vless://03fcc618-b93d-6796-6aed-8a38c975d581@45.80.215.8:443?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp#🇫🇷Elmoshy-AI-121Mbps
 vless://03fcc618-b93d-6796-6aed-8a38c975d581@216.106.187.170:443?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp#🇩🇪Elmoshy-AI-118Mbps
 vless://92a188aa-2e86-4557-bd30-b2079a70f824@wdefrer.iddns.ir:2087?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp#🇩🇪Elmoshy-AI-98Mbps
-vless://92a188aa-2e86-4557-bd30-b2079a70f824@r4rer3.iddns.ir:2087?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp&alpn=h2%2Chttp%2F1.1#🇩🇪Elmoshy-AI-95Mbps
 vless://03fcc618-b93d-6796-6aed-8a38c975d581@66.163.113.9:443?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp#🇨🇦Elmoshy-AI-88Mbps
 vless://92a188aa-2e86-4557-bd30-b2079a70f824@yutrtgb.localip.ir:2087?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp&alpn=h2%2Chttp%2F1.1#🇩🇪Elmoshy-AI-76Mbps
 vless://92a188aa-2e86-4557-bd30-b2079a70f824@94.103.168.62:2087?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp#🇩🇪Elmoshy-AI-64Mbps
+vless://cce7ed72-0d9a-47db-82ea-f25ee5ebbf58@aws7.ir-learn.com:443?security=tls&type=ws&path=%2FCpanel%2Fapi%2Flogs%2Fkey999s6ef6sef545ef3sef32se3fse2ffef63646565656565&alpn=http%2F1.1&sni=www.speedtest.com&fp=chrome&encryption=none&allowInsecure=1#🇩🇪Elmoshy-AI-39Mbps
+vless://cce7ed72-0d9a-47db-82ea-f25ee5ebbf58@aws6.ir-learn.com:443?security=tls&type=ws&path=%2FCpanel%2Fapi%2Flogs%2Fkey999s6ef6sef545ef3sef32se3fse2ffef63646565656565&alpn=http%2F1.1&sni=www.speedtest.com&fp=chrome&encryption=none&allowInsecure=1#🇸🇪Elmoshy-AI-34Mbps
+vless://d5c55b67-3495-40f2-986e-7cf756e6addf@s4.ir-learn.com:443?security=tls&type=ws&path=%2FCpanel%2Fapi%2Flogs%2Fkey%3D65se4fs85e556s5e5rf6se8r23se16e8fs5se4fsEFSEefffef&host=s4.ir-learn.com&alpn=http%2F1.1&sni=www.speedtest.com&fp=chrome&encryption=none&allowInsecure=1#🇩🇪Elmoshy-AI-18Mbps
 vless://d5d738da-85e7-5ed0-fad0-491488c77ccf@46.62.152.237:8009?encryption=none&security=tls&sni=www.speedtest.com&allowInsecure=1&fp=chrome&type=tcp#🇩🇪Elmoshy-AI-3Mbps
