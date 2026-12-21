@@ -8,9 +8,25 @@ A ready-to-import V2Ray / V2RayNG subscription of VLESS nodes that were tested f
 
 The current list holds 8 nodes: 6 in Germany, one in France and one in Canada. All of them are VLESS over tcp, the transport every Xray 1.8.24 build supports, and 3 of them sit on port 443. Both files are ordered fastest first, so the first line is the fastest node in the round.
 
+All 8 were re-tested end to end on 2026-12-21 and all 8 were still alive: every one came up on Xray 1.8.24 and carried a real HTTPS request through.
+
 ## Node names
 
-Every entry is named after the country it actually exits in and the throughput it measured in that round: one flag emoji, then `Elmoshy`, then a dash, then the measured speed. For example `🇩🇪Elmoshy-41Mbps` is a node whose exit IP resolves to Germany and which moved 41 Mbps during the test. The flag comes from the exit IP read through the tunnel, not from the server's hostname or from the name the source list gave it.
+Every entry is named after the country it actually exits in and the throughput it measured in that round: one flag emoji, then `Elmoshy`, then the measured speed. For example `🇩🇪Elmoshy-41Mbps` is a node whose exit IP resolves to Germany and which moved 41 Mbps during the test. The flag comes from the exit IP read through the tunnel, not from the server's hostname or from the name the source list gave it.
+
+A node whose name carries `-AI-` passed the AI-service checks described below in that round. Nodes without it did not pass, or were not tested in that round.
+
+## The AI label
+
+`-AI-` is not a country guess and it is not copied from the source list. It means the AI services were reached from that node's exit IP and answered normally, with no block page, no country rejection and no captcha wall, on 2026-12-21:
+
+- **OpenAI** - `api.openai.com/v1/models` answered with an ordinary authentication error instead of a country block, and `chatgpt.com` served the real app page rather than a block page.
+- **Anthropic** - `api.anthropic.com/v1/messages` answered with an ordinary authentication error instead of a country block.
+- **Google** - `generativelanguage.googleapis.com` answered with its ordinary "permission denied" response for a keyless request instead of the "user location is not supported" error, and `gemini.google.com` served the real app page.
+
+**Claude's web app could not be verified from any node.** `claude.ai` puts a Cloudflare "just a moment" challenge in front of every automated client, including from this project's own test host with no proxy at all, so the result says nothing about the node. The Anthropic API check above is the part of Claude that could be tested.
+
+Every live node in the list passed those checks in this round, which is why every one of them carries the label. The label is there to be looked for when a round is mixed: a node that exits somewhere OpenAI, Anthropic or Google refuse will not carry it.
 
 ## How the nodes are configured
 
@@ -25,6 +41,7 @@ Candidates come from public subscription sources. They are filtered by country f
 1. The tunnel has to come up, and an HTTPS request through it has to return 200.
 2. A real multi-megabyte download has to complete through the node, over a local SOCKS proxy. Anything that fails, stalls, or crawls is dropped.
 3. The exit IP is read through the tunnel and checked against a geo-IP source, so a node only stays in the list if it really exits in the country its name claims.
+4. The AI-service checks above are run through the same tunnel.
 
 The survivors are then re-measured one at a time, so the numbers are not distorted by parallel testing. The speed in the node name is that final measured throughput.
 
