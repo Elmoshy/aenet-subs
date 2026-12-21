@@ -8,7 +8,7 @@ A ready-to-import V2Ray / V2RayNG subscription of VLESS nodes that were tested f
 
 The current list holds 10 nodes: 7 in Germany, one in Sweden, one in France and one in Canada. All are VLESS, with seven using tcp and three using ws, both supported by Xray 1.8.24. Six sit on port 443. Both files are ordered fastest first, so the first line is the fastest node in the round.
 
-All 10 were re-tested end to end on 2026-12-21 and all 10 passed: every one came up on Xray 1.8.24, carried a real HTTPS request through, and passed the AI-service checks below.
+All 10 were re-tested end to end on 2026-12-21. Every one came up on Xray 1.8.24 and carried a real HTTPS request through. Nine passed the AI-service checks below; one remains in the live list without an AI label because the Anthropic and Google API probes did not return this cycle.
 
 ## Node names
 
@@ -26,7 +26,7 @@ A node whose name carries `-AI-` passed the AI-service checks described below in
 
 **Claude's web app could not be verified from any node.** `claude.ai` puts a Cloudflare "just a moment" challenge in front of every automated client, including from this project's own test host with no proxy at all, so the result says nothing about the node. The Anthropic API check above is the part of Claude that could be tested.
 
-Every live node in the list passed those checks in this round, which is why every one of them carries the label. The label is there to be looked for when a round is mixed: a node that exits somewhere OpenAI, Anthropic or Google refuse will not carry it.
+Only nodes that passed those checks carry the AI label. The one unlabelled node remains in the list as a live VLESS connection, but its Anthropic and Google API checks did not return in this round.
 
 ## How the nodes are configured
 
