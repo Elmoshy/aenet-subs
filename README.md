@@ -6,9 +6,9 @@ A ready-to-import V2Ray / V2RayNG subscription of VLESS nodes that were tested f
 - `nodes.txt` - the same nodes as plain `vless://` share links, one per line, for importing by hand or just looking at.
 - `README.md` - this file.
 
-The current list holds 10 nodes: 7 in Germany, one in Sweden, one in France and one in Canada. All are VLESS, with seven using tcp and three using ws, both supported by Xray 1.8.24. Six sit on port 443. Both files are ordered fastest first, so the first line is the fastest node in the round.
+The current list holds 10 nodes: 6 in Germany, two in Sweden, one in France and one in Canada. All are VLESS, with six using tcp, three using ws, and one using grpc, all supported by Xray 1.8.24. Six sit on port 443. Both files are ordered fastest first, so the first line is the fastest node in the round.
 
-All 10 were re-tested end to end on 2026-12-22. Every one came up on Xray 1.8.24, completed a 5 MB HTTPS transfer through the tunnel, and passed every AI-service check below.
+All 10 were re-tested end to end on 2026-12-22. Every one came up on Xray 1.8.24 and completed a 5 MB HTTPS transfer through the tunnel. Nine passed the AI-service checks below; the unlabelled Sweden node did not pass the Google API and Gemini web checks this round.
 
 ## Node names
 
@@ -26,7 +26,7 @@ A node whose name carries `-AI-` passed the AI-service checks described below in
 
 **Claude's web app could not be verified from any node.** `claude.ai` puts a Cloudflare "just a moment" challenge in front of every automated client, including from this project's own test host with no proxy at all, so the result says nothing about the node. The Anthropic API check above is the part of Claude that could be tested.
 
-Only nodes that passed those checks carry the AI label. All 10 nodes passed the full set in this round, so all 10 carry the label.
+Only nodes that passed those checks carry the AI label. The unlabelled Sweden-exit VLESS gRPC node remains in the list as a live connection, but did not pass the Google API and Gemini web checks this round.
 
 ## How the nodes are configured
 
