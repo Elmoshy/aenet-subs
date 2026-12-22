@@ -8,7 +8,7 @@ A ready-to-import V2Ray / V2RayNG subscription of VLESS nodes that were tested f
 
 The current list holds 10 nodes: 7 in Germany, one in Sweden, one in France and one in Canada. All are VLESS, with seven using tcp and three using ws, both supported by Xray 1.8.24. Six sit on port 443. Both files are ordered fastest first, so the first line is the fastest node in the round.
 
-All 10 were re-tested end to end on 2026-12-21. Every one came up on Xray 1.8.24 and carried a real HTTPS request through. Nine passed the AI-service checks below; one remains in the live list without an AI label because the Anthropic and Google API probes did not return this cycle.
+All 10 were re-tested end to end on 2026-12-22. Every one came up on Xray 1.8.24, completed a 5 MB HTTPS transfer through the tunnel, and passed every AI-service check below.
 
 ## Node names
 
@@ -18,7 +18,7 @@ A node whose name carries `-AI-` passed the AI-service checks described below in
 
 ## The AI label
 
-`-AI-` is not a country guess and it is not copied from the source list. It means the AI services were reached from that node's exit IP and answered normally, with no block page, no country rejection and no captcha wall, on 2026-12-21:
+`-AI-` is not a country guess and it is not copied from the source list. It means the AI services were reached from that node's exit IP and answered normally, with no block page, no country rejection and no captcha wall, on 2026-12-22:
 
 - **OpenAI** - `api.openai.com/v1/models` answered with an ordinary authentication error instead of a country block, and `chatgpt.com` served the real app page rather than a block page.
 - **Anthropic** - `api.anthropic.com/v1/messages` answered with an ordinary authentication error instead of a country block.
@@ -26,7 +26,7 @@ A node whose name carries `-AI-` passed the AI-service checks described below in
 
 **Claude's web app could not be verified from any node.** `claude.ai` puts a Cloudflare "just a moment" challenge in front of every automated client, including from this project's own test host with no proxy at all, so the result says nothing about the node. The Anthropic API check above is the part of Claude that could be tested.
 
-Only nodes that passed those checks carry the AI label. The one unlabelled node remains in the list as a live VLESS connection, but its Anthropic and Google API checks did not return in this round.
+Only nodes that passed those checks carry the AI label. All 10 nodes passed the full set in this round, so all 10 carry the label.
 
 ## How the nodes are configured
 
