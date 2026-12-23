@@ -8,7 +8,7 @@ A ready-to-import V2Ray / V2RayNG subscription of VLESS nodes that were tested f
 
 The subscription files contain 10 unique endpoint rows: seven exits in Germany, one in Sweden, one in France and one in Canada. All 10 passed the current end-to-end Xray checks on 2026-12-23, using supported VLESS tcp/ws/grpc transports. Both files list measured speeds fastest first.
 
-All 10 completed a 5 MB HTTPS transfer through Xray 1.8.24 and returned a verifiable exit country in the 2026-12-23 refresh. Seven passed every AI-service check below and carry the AI label. Three live nodes are unlabelled because one or more AI checks failed.
+All 10 completed a 5 MB HTTPS transfer through Xray 1.8.24 and returned a verifiable exit country in the 2026-12-23 refresh. Six passed every AI-service check below and carry the AI label. Four live nodes are unlabelled because one or more AI checks failed.
 
 ## Node names
 
@@ -18,7 +18,7 @@ A node whose name carries `-AI-` passed every AI-service check described below i
 
 ## The AI label
 
-`-AI-` is not a country guess and it is not copied from the source list. Seven verified nodes reached the required AI endpoints on 2026-12-23 and passed all checks below, with no block page, country rejection or captcha wall:
+`-AI-` is not a country guess and it is not copied from the source list. Six verified nodes reached the required AI endpoints on 2026-12-23 and passed all checks below, with no block page, country rejection or captcha wall:
 
 - **OpenAI** - `api.openai.com/v1/models` answered with an ordinary authentication error instead of a country block, and `chatgpt.com` served the real app page rather than a block page.
 - **Anthropic** - `api.anthropic.com/v1/messages` answered with an ordinary authentication error instead of a country block.
@@ -26,7 +26,7 @@ A node whose name carries `-AI-` passed every AI-service check described below i
 
 **Claude's web app could not be verified from any node.** `claude.ai` puts a Cloudflare "just a moment" challenge in front of every automated client, including from this project's own test host with no proxy at all, so the result says nothing about the node. The Anthropic API check above is the part of Claude that could be tested.
 
-Only nodes that passed every check carry the AI label. Three verified live nodes are unlabelled because they failed one or more checks: `wdefrer.iddns.ir:2087` and `91.107.188.129:2083` returned a Gemini web redirect, and `138.124.86.230:48115` failed the Google API and Gemini web checks.
+Only nodes that passed every check carry the AI label. Four verified live nodes are unlabelled because they failed one or more checks: `yutrtgb.localip.ir:2087` and `91.107.188.129:2083` returned a Gemini web redirect; `94.103.168.62:2087` failed the ChatGPT web check and returned a Gemini web redirect; `138.124.86.230:48115` failed the Google API and Gemini web checks.
 
 ## How the nodes are configured
 
@@ -51,6 +51,6 @@ Trojan nodes did not pass this variant. With the same SNI override and `allowIns
 
 ## Refresh
 
-The refresh runs every 6 hours. All 10 endpoints passed the Xray, exit-country and transfer checks in the 2026-12-23 09:33 EET cycle, so no replacements were needed. This refresh updated measured speeds and AI labels. If the last commit is more than about six hours old, the list may be stale.
+The refresh runs every 6 hours. All 10 endpoints passed the Xray, exit-country and transfer checks in the 2026-12-23 15:33 EET cycle, so no replacements were needed. `wdefrer.iddns.ir:2087` failed its first transfer but passed a repeat test at 19.63 Mbps. This refresh updated measured speeds and AI labels. If the last commit is more than about six hours old, the list may be stale.
 
 Free public nodes are volatile. If a node stops working, pull the latest `subs.txt` before assuming your client is broken.
