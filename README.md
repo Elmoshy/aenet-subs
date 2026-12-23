@@ -4,27 +4,24 @@
 
 ## Current list
 
-This snapshot has 11 unique endpoints: 10 VLESS and 1 Trojan. Confirmed exit-country counts are Germany 5, France 1, Great Britain 2, United States 1, Sweden 1, and Canada 1. One GB exit is confirmed in London, England; the other GB exit's region is not verified. The list is one endpoint short of the planned 12.
+This list has 12 unique endpoints. All 12 exit in Germany, verified through the tunnel: 9 VLESS and 3 Trojan. The list is ordered by measured speed, fastest first. Each name shows the country and approximate throughput.
 
-The rows are ordered by measured speed, fastest first. Names show the exit country and approximate throughput:
-
-- 🇺🇸Elmoshy-118Mbps · US · TROJAN · 117.74 Mbps
-- 🇬🇧Elmoshy-23Mbps · GB (London, England) · VLESS · 22.35 Mbps and 23.80 Mbps in two tests (23.08 Mbps average)
-- 🇩🇪Elmoshy-21Mbps · DE · VLESS · 20.94 Mbps
-- 🇩🇪Elmoshy-21Mbps · DE · VLESS · 20.94 Mbps
-- 🇫🇷Elmoshy-18Mbps · FR · VLESS · 18.27 Mbps
-- 🇩🇪Elmoshy-17Mbps · DE · VLESS · 17.31 Mbps
-- 🇸🇪Elmoshy-14Mbps · SE · VLESS · 13.50 Mbps
-- 🇨🇦Elmoshy-13Mbps · CA · VLESS · 13.18 Mbps
-- 🇩🇪Elmoshy-13Mbps · DE · VLESS · 12.70 Mbps
-- 🇩🇪Elmoshy-11Mbps · DE · VLESS · 11.07 Mbps
-- 🇬🇧Elmoshy-1Mbps · GB · VLESS · 1.40 Mbps
+- 🇩🇪Elmoshy-23Mbps · DE · VLESS · 23.31 Mbps
+- 🇩🇪Elmoshy-22Mbps · DE · TROJAN · 22.44 Mbps
+- 🇩🇪Elmoshy-22Mbps · DE · VLESS · 22.28 Mbps
+- 🇩🇪Elmoshy-21Mbps · DE · VLESS · 21.39 Mbps
+- 🇩🇪Elmoshy-21Mbps · DE · VLESS · 21.01 Mbps
+- 🇩🇪Elmoshy-21Mbps · DE · VLESS · 20.83 Mbps
+- 🇩🇪Elmoshy-21Mbps · DE · TROJAN · 20.66 Mbps
+- 🇩🇪Elmoshy-20Mbps · DE · TROJAN · 20.37 Mbps
+- 🇩🇪Elmoshy-20Mbps · DE · VLESS · 19.96 Mbps
+- 🇩🇪Elmoshy-12Mbps · DE · VLESS · 12.34 Mbps
+- 🇩🇪Elmoshy-12Mbps · DE · VLESS · 12.20 Mbps
+- 🇩🇪Elmoshy-9Mbps · DE · VLESS · 8.87 Mbps
 
 ## Test and configuration
 
-Each listed endpoint completed a 5 MB HTTPS download test through Xray 1.8.24, and its exit country was checked through the tunnel. The test accepts at least 4.5 MB. The new England VLESS endpoint passed the exact normalized connection settings twice. The exit address was identified as London, England by an in-tunnel IP lookup. The older GB endpoint is country-verified, but its specific region has not been verified.
-
-All entries use TLS with `sni=www.speedtest.com`, `allowInsecure=1`, and the Chrome fingerprint. The list uses VLESS and Trojan over supported TCP, WebSocket, or gRPC transports.
+Every listed endpoint passed an HTTPS download test through Xray 1.8.24 with a Germany exit. The test requests 5 MB and accepts at least 4.5 MB at 1 Mbps or faster. All links use TLS with `sni=www.speedtest.com`, `allowInsecure=1`, and the Chrome fingerprint. The supported transports are TCP, WebSocket, and gRPC.
 
 ## Notes
 
