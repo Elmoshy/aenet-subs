@@ -4,11 +4,12 @@
 
 ## Current list
 
-This snapshot has 10 unique endpoints: 9 VLESS and 1 Trojan. Confirmed exit-country counts are Germany 5, France 1, United States 1, Great Britain 1, Sweden 1, and Canada 1. It is still short of the planned 12-node set by two endpoints.
+This snapshot has 11 unique endpoints: 10 VLESS and 1 Trojan. Confirmed exit-country counts are Germany 5, France 1, Great Britain 2, United States 1, Sweden 1, and Canada 1. One GB exit is confirmed in London, England; the other GB exit's region is not verified. The list is one endpoint short of the planned 12.
 
-The rows are ordered by measured speed. Each name shows the exit country and rounded throughput. Speeds below are measurements from this refresh:
+The rows are ordered by measured speed, fastest first. Names show the exit country and approximate throughput:
 
 - 🇺🇸Elmoshy-118Mbps · US · TROJAN · 117.74 Mbps
+- 🇬🇧Elmoshy-23Mbps · GB (London, England) · VLESS · 22.35 Mbps and 23.80 Mbps in two tests (23.08 Mbps average)
 - 🇩🇪Elmoshy-21Mbps · DE · VLESS · 20.94 Mbps
 - 🇩🇪Elmoshy-21Mbps · DE · VLESS · 20.94 Mbps
 - 🇫🇷Elmoshy-18Mbps · FR · VLESS · 18.27 Mbps
@@ -21,7 +22,7 @@ The rows are ordered by measured speed. Each name shows the exit country and rou
 
 ## Test and configuration
 
-Each listed endpoint passed an HTTPS download test through Xray 1.8.24, and its exit country was checked through the tunnel. A 5 MB transfer is requested; the test accepts at least 4.5 MB. The GB VLESS endpoint passed the exact-link retest with 4,886,163 bytes in 28 seconds at 1.40 Mbps.
+Each listed endpoint completed a 5 MB HTTPS download test through Xray 1.8.24, and its exit country was checked through the tunnel. The test accepts at least 4.5 MB. The new England VLESS endpoint passed the exact normalized connection settings twice. The exit address was identified as London, England by an in-tunnel IP lookup. The older GB endpoint is country-verified, but its specific region has not been verified.
 
 All entries use TLS with `sni=www.speedtest.com`, `allowInsecure=1`, and the Chrome fingerprint. The list uses VLESS and Trojan over supported TCP, WebSocket, or gRPC transports.
 
