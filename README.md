@@ -4,7 +4,7 @@
 
 ## Current list
 
-This list has 17 unique endpoints. All 17 exit in Germany, verified through the tunnel: 14 VLESS and 3 Trojan. The target is 20 German nodes; the search for more continues. The list is ordered by measured speed, fastest first. Each name shows the country and approximate throughput.
+This list has 10 unique endpoints. All 10 exit in Germany, verified through the tunnel: 7 VLESS and 3 Trojan. These are the 10 fastest currently verified German exits, ordered by measured speed. Each name shows the country and approximate throughput.
 
 - 🇩🇪Elmoshy-23Mbps · DE · VLESS · 23.31 Mbps
 - 🇩🇪Elmoshy-22Mbps · DE · TROJAN · 22.44 Mbps
@@ -16,13 +16,6 @@ This list has 17 unique endpoints. All 17 exit in Germany, verified through the 
 - 🇩🇪Elmoshy-21Mbps · DE · TROJAN · 20.66 Mbps
 - 🇩🇪Elmoshy-20Mbps · DE · TROJAN · 20.37 Mbps
 - 🇩🇪Elmoshy-20Mbps · DE · VLESS · 19.96 Mbps
-- 🇩🇪Elmoshy-12Mbps · DE · VLESS · 12.34 Mbps
-- 🇩🇪Elmoshy-12Mbps · DE · VLESS · 12.20 Mbps
-- 🇩🇪Elmoshy-9Mbps · DE · VLESS · 8.87 Mbps
-- 🇩🇪Elmoshy-6Mbps · DE · VLESS · 5.82 Mbps
-- 🇩🇪Elmoshy-2Mbps · DE · VLESS · 2.47 Mbps
-- 🇩🇪Elmoshy-2Mbps · DE · VLESS · 2.46 Mbps
-- 🇩🇪Elmoshy-2Mbps · DE · VLESS · 2.29 Mbps
 
 ## Test and configuration
 
