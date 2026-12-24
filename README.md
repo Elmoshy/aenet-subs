@@ -4,27 +4,25 @@
 
 ## Current list
 
-This list has 10 unique endpoints. All 10 exit in Germany, verified through the tunnel: 9 VLESS and 1 Trojan. These are the 10 fastest currently verified German exits, ordered by measured throughput. Response latency is the tie-breaker when speeds are close. Each subscription name shows the country and approximate throughput.
+This list has 10 unique endpoints: 9 Germany and 1 France. All exits were verified through the Xray tunnel. The list is ordered by the lowest measured response latency; protocol is not a selection factor. Each subscription name shows the exit country and approximate response latency.
 
-| Rank | Node (protocol) | Server | Throughput | Response latency |
-| ---: | --- | --- | ---: | ---: |
-| 1 | 🇩🇪Elmoshy-23Mbps (VLESS) | `yutrtgb.localip.ir:2087` | 22.61 Mbps | 607.18 ms |
-| 2 | 🇩🇪Elmoshy-23Mbps (VLESS) | `94.103.168.210:2087` | 22.58 Mbps | 604.88 ms |
-| 3 | 🇩🇪Elmoshy-22Mbps (TROJAN) | `217.217.222.230:20003` | 22.49 Mbps | 624.93 ms |
-| 4 | 🇩🇪Elmoshy-22Mbps (VLESS) | `aws28-0cb6.ir-learn.com:443` | 22.08 Mbps | 743.33 ms |
-| 5 | 🇩🇪Elmoshy-21Mbps (VLESS) | `aws1.ir-learn.com:443` | 21.41 Mbps | 735.26 ms |
-| 6 | 🇩🇪Elmoshy-21Mbps (VLESS) | `leviko-de0720.shopingggg.ir:2087` | 20.69 Mbps | 1177.45 ms |
-| 7 | 🇩🇪Elmoshy-20Mbps (VLESS) | `s4.ir-learn.com:443` | 20.49 Mbps | 798.72 ms |
-| 8 | 🇩🇪Elmoshy-19Mbps (VLESS) | `108.61.210.19:443` | 19.44 Mbps | 800.54 ms |
-| 9 | 🇩🇪Elmoshy-13Mbps (VLESS) | `179.254.166.8:443` | 12.73 Mbps | 538.24 ms |
-| 10 | 🇩🇪Elmoshy-13Mbps (VLESS) | `216.106.187.170:443` | 12.62 Mbps | 783.12 ms |
+| Rank | Node (protocol) | Server | Exit | Response latency |
+| ---: | --- | --- | --- | ---: |
+| 1 | 🇩🇪Elmoshy-396ms (VLESS) | `179.254.166.8:443` | DE | 395.75 ms |
+| 2 | 🇩🇪Elmoshy-642ms (VLESS) | `yutrtgb.localip.ir:2087` | DE | 642.31 ms |
+| 3 | 🇩🇪Elmoshy-643ms (VLESS) | `94.103.168.210:2087` | DE | 643.17 ms |
+| 4 | 🇩🇪Elmoshy-656ms (VLESS) | `216.106.187.170:443` | DE | 655.51 ms |
+| 5 | 🇩🇪Elmoshy-668ms (TROJAN) | `217.217.222.230:20003` | DE | 668.41 ms |
+| 6 | 🇩🇪Elmoshy-751ms (TROJAN) | `lm10.ehsanazizi-speed-server.com:2127` | DE | 751.48 ms |
+| 7 | 🇩🇪Elmoshy-754ms (VLESS) | `s4.ir-learn.com:443` | DE | 753.62 ms |
+| 8 | 🇫🇷Elmoshy-756ms (VLESS) | `15.188.41.157:443` | FR | 755.92 ms |
+| 9 | 🇩🇪Elmoshy-777ms (VLESS) | `aws28-0cb6.ir-learn.com:443` | DE | 776.86 ms |
+| 10 | 🇩🇪Elmoshy-782ms (VLESS) | `108.61.210.19:443` | DE | 781.59 ms |
 
 ## Test and configuration
 
-Every listed endpoint passed an HTTPS download test through Xray 1.8.24 with a Germany exit. The test requests 5 MB and accepts at least 4.5 MB at 1 Mbps or faster. All links use TLS with `sni=www.speedtest.com`, `allowInsecure=1`, and the Chrome fingerprint. The supported transports are TCP, WebSocket, and gRPC.
-
-Response latency is the median of three HTTPS time-to-first-byte (TTFB) samples from a 1-byte request through the same Xray tunnel. It is reported as response latency, not an ICMP ping. A latency-based replacement is made only when a verified German alternative is within 15% of the incumbent's throughput and has at least 50% lower median response latency. There is no fixed latency cutoff. Protocol does not decide selection.
+Each listed endpoint established a TLS tunnel through Xray 1.8.24, and its exit country was checked through that tunnel. Response latency is the median of three HTTPS time-to-first-byte (TTFB) samples from a 1-byte request through the same tunnel. This latency-only refresh did not run a throughput or 5 MB download test. Measurements are from the test environment, not the user's device in Egypt, so actual device latency can differ. All links use TLS with `sni=www.speedtest.com`, `allowInsecure=1`, and the Chrome fingerprint. The supported transports are TCP, WebSocket, and gRPC.
 
 ## Notes
 
-These are free public endpoints operated by third parties. Their operators may observe or alter traffic. Avoid using them for sensitive accounts or information. Nodes can stop working or change speed without notice.
+These are free public endpoints operated by third parties. Their operators may observe or alter traffic. Avoid using them for sensitive accounts or information. Nodes can stop working or change latency without notice.
