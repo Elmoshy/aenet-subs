@@ -4,7 +4,7 @@
 
 ## Current list
 
-This list has 10 unique endpoints: 9 Germany and 1 France. All exits were verified through the Xray tunnel. The list is ordered by the lowest measured response latency; protocol is not a selection factor. Each subscription name shows the exit country and approximate response latency.
+This list has 11 entries: the user-owned `Elmoshy-A` Trojan node is pinned first, followed by 10 unique endpoints ranked by the lowest measured response latency (9 Germany and 1 France). The pinned node is not part of the latency ranking. It stays first in every refresh until the user asks to stop; if a check fails, it stays listed and the user is notified.
 
 | Rank | Node (protocol) | Server | Exit | Response latency |
 | ---: | --- | --- | --- | ---: |
@@ -21,7 +21,7 @@ This list has 10 unique endpoints: 9 Germany and 1 France. All exits were verifi
 
 ## Test and configuration
 
-Each listed endpoint established a TLS tunnel through Xray 1.8.24, and its exit country was checked through that tunnel. Response latency is the median of three HTTPS time-to-first-byte (TTFB) samples from a 1-byte request through the same tunnel. This latency-only refresh did not run a throughput or 5 MB download test. Measurements are from the test environment, not the user's device in Egypt, so actual device latency can differ. All links use TLS with `sni=www.speedtest.com`, `allowInsecure=1`, and the Chrome fingerprint. The supported transports are TCP, WebSocket, and gRPC.
+The 10 latency-ranked endpoints established a TLS tunnel through Xray 1.8.24, and their exit countries were checked through those tunnels. Response latency is the median of three HTTPS time-to-first-byte (TTFB) samples from a 1-byte request through the same tunnel. This latency-only refresh did not run a throughput or 5 MB download test. The pinned `Elmoshy-A` node is tested each refresh but is not ranked by latency; its current exit and latency were not confirmed by the latest spot check. Measurements are from the test environment, not the user's device in Egypt, so actual device latency can differ. The ranked links use TLS with `sni=www.speedtest.com`, `allowInsecure=1`, and the Chrome fingerprint. The supported transports are TCP, WebSocket, and gRPC.
 
 ## Notes
 
