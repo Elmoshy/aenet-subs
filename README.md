@@ -8,20 +8,20 @@ This list has 11 entries: the user-owned `Elmoshy-A` Trojan node is pinned first
 
 | Rank | Node (protocol) | Server | Exit | Response latency |
 | ---: | --- | --- | --- | ---: |
-| 1 | 🇩🇪Elmoshy-396ms (VLESS) | `179.254.166.8:443` | DE | 395.75 ms |
-| 2 | 🇩🇪Elmoshy-642ms (VLESS) | `yutrtgb.localip.ir:2087` | DE | 642.31 ms |
-| 3 | 🇩🇪Elmoshy-643ms (VLESS) | `94.103.168.210:2087` | DE | 643.17 ms |
-| 4 | 🇩🇪Elmoshy-656ms (VLESS) | `216.106.187.170:443` | DE | 655.51 ms |
-| 5 | 🇩🇪Elmoshy-668ms (TROJAN) | `217.217.222.230:20003` | DE | 668.41 ms |
-| 6 | 🇩🇪Elmoshy-751ms (TROJAN) | `lm10.ehsanazizi-speed-server.com:2127` | DE | 751.48 ms |
-| 7 | 🇩🇪Elmoshy-754ms (VLESS) | `s4.ir-learn.com:443` | DE | 753.62 ms |
-| 8 | 🇫🇷Elmoshy-756ms (VLESS) | `15.188.41.157:443` | FR | 755.92 ms |
-| 9 | 🇩🇪Elmoshy-777ms (VLESS) | `aws28-0cb6.ir-learn.com:443` | DE | 776.86 ms |
-| 10 | 🇩🇪Elmoshy-782ms (VLESS) | `108.61.210.19:443` | DE | 781.59 ms |
+| 1 | 🇩🇪Elmoshy-539ms (VLESS) | `179.254.166.8:443` | DE | 538.69 ms |
+| 2 | 🇩🇪Elmoshy-616ms (VLESS) | `216.106.187.170:443` | DE | 615.79 ms |
+| 3 | 🇩🇪Elmoshy-661ms (VLESS) | `yutrtgb.localip.ir:2087` | DE | 660.84 ms |
+| 4 | 🇩🇪Elmoshy-676ms (VLESS) | `94.103.168.210:2087` | DE | 676.17 ms |
+| 5 | 🇩🇪Elmoshy-691ms (TROJAN) | `217.217.222.230:20003` | DE | 691.02 ms |
+| 6 | 🇫🇷Elmoshy-714ms (VLESS) | `15.188.41.157:443` | FR | 714.26 ms |
+| 7 | 🇩🇪Elmoshy-735ms (VLESS) | `94.103.168.62:2087` | DE | 735.02 ms |
+| 8 | 🇩🇪Elmoshy-747ms (VLESS) | `aws28-0cb6.ir-learn.com:443` | DE | 747.47 ms |
+| 9 | 🇩🇪Elmoshy-802ms (TROJAN) | `sclass-c2.catcat321.com:20003` | DE | 802.37 ms |
+| 10 | 🇩🇪Elmoshy-1126ms (VLESS) | `static.237.152.62.46.clients.your-server.de:8009` | DE | 1126.46 ms |
 
 ## Test and configuration
 
-The 10 latency-ranked endpoints established a TLS tunnel through Xray 1.8.24, and their exit countries were checked through those tunnels. Response latency is the median of three HTTPS time-to-first-byte (TTFB) samples from a 1-byte request through the same tunnel. This latency-only refresh did not run a throughput or 5 MB download test. The pinned `Elmoshy-A` node is tested each refresh but is not ranked by latency; its current exit and latency were not confirmed by the latest spot check. Measurements are from the test environment, not the user's device in Egypt, so actual device latency can differ. The ranked links use TLS with `sni=www.speedtest.com`, `allowInsecure=1`, and the Chrome fingerprint. The supported transports are TCP, WebSocket, and gRPC.
+The 10 latency-ranked endpoints established a TLS tunnel through Xray 1.8.24, and their exit countries were checked through those tunnels. Response latency is the median of three HTTPS time-to-first-byte (TTFB) samples from a 1-byte request through the same tunnel. This latency-only refresh did not run a throughput or 5 MB download test. The pinned `Elmoshy-A` node is checked each refresh but is not ranked by latency; this cycle's TCP check connected, but the available test path did not apply the URI's ECH setting, so its tunnel exit and response latency remain unverified. Measurements are from the test environment, not the user's device in Egypt, so actual device latency can differ. The ranked links use TLS with `sni=www.speedtest.com`, `allowInsecure=1`, and the Chrome fingerprint. The supported transports are TCP, WebSocket, and gRPC.
 
 ## Notes
 
