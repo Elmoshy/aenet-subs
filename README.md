@@ -1,28 +1,28 @@
 # ÆNET subscription
 
-`nodes.txt` contains one plain V2Ray share link per line. `subs.txt` is the base64-encoded version for importing as a subscription. The stable subscription address is `https://raw.githubusercontent.com/Elmoshy/aenet-subs/main/subs.txt`.
+`nodes.txt` contains the pinned `Elmoshy-A` link followed by measured public VLESS/Trojan links. `subs.txt` is the Base64 encoding of the exact UTF-8 bytes of `nodes.txt`. Stable subscription URL: https://raw.githubusercontent.com/Elmoshy/aenet-subs/main/subs.txt.
 
 ## Current list
 
-This list has 11 entries: the user-owned `Elmoshy-A` Trojan node is pinned first, followed by 10 unique endpoints ranked by the lowest measured response latency (9 Germany and 1 France). The pinned node is not part of the latency ranking. It stays first in every refresh until the user asks to stop; if a check fails, it stays listed and the user is notified.
+This refresh has 9 entries: the existing `Elmoshy-A` pin plus 8 measured external nodes. The pin remains first and unchanged. It was not measured in this cycle and is not part of the ranked external list. The target was 20 external nodes, but only 8 passed all gates within the 200-attempt cap; the list is intentionally shorter rather than padded with unverified nodes.
 
-| Rank | Node (protocol) | Server | Exit | Response latency |
-| ---: | --- | --- | --- | ---: |
-| 1 | 🇩🇪Elmoshy-539ms (VLESS) | `179.254.166.8:443` | DE | 538.69 ms |
-| 2 | 🇩🇪Elmoshy-616ms (VLESS) | `216.106.187.170:443` | DE | 615.79 ms |
-| 3 | 🇩🇪Elmoshy-661ms (VLESS) | `yutrtgb.localip.ir:2087` | DE | 660.84 ms |
-| 4 | 🇩🇪Elmoshy-676ms (VLESS) | `94.103.168.210:2087` | DE | 676.17 ms |
-| 5 | 🇩🇪Elmoshy-691ms (TROJAN) | `217.217.222.230:20003` | DE | 691.02 ms |
-| 6 | 🇫🇷Elmoshy-714ms (VLESS) | `15.188.41.157:443` | FR | 714.26 ms |
-| 7 | 🇩🇪Elmoshy-735ms (VLESS) | `94.103.168.62:2087` | DE | 735.02 ms |
-| 8 | 🇩🇪Elmoshy-747ms (VLESS) | `aws28-0cb6.ir-learn.com:443` | DE | 747.47 ms |
-| 9 | 🇩🇪Elmoshy-802ms (TROJAN) | `sclass-c2.catcat321.com:20003` | DE | 802.37 ms |
-| 10 | 🇩🇪Elmoshy-1126ms (VLESS) | `static.237.152.62.46.clients.your-server.de:8009` | DE | 1126.46 ms |
+| Rank | Node | Server | Exit | Measured throughput | Median TTFB |
+| ---: | --- | --- | --- | ---: | ---: |
+| 1 | 🇨🇦Elmoshy-48.06Mbps (VLESS/ws) | `15.175.80.35:443` | CA | 48.06 Mbps | 471 ms |
+| 2 | 🇨🇦Elmoshy-44.65Mbps (VLESS/ws) | `3.96.230.43:443` | CA | 44.65 Mbps | 489 ms |
+| 3 | 🇺🇸Elmoshy-42.64Mbps (VLESS/ws) | `aws17-c3e7.ir-learn.com:443` | US | 42.64 Mbps | 515 ms |
+| 4 | 🇺🇸Elmoshy-37.73Mbps (VLESS/ws) | `3.19.178.72:443` | US | 37.73 Mbps | 471 ms |
+| 5 | 🇨🇦Elmoshy-29.84Mbps (VLESS/ws) | `lfk45ky1.zibayeman.com:8443` | CA | 29.84 Mbps | 520 ms |
+| 6 | 🇩🇪Elmoshy-19.91Mbps (TROJAN/tcp) | `157.254.38.210:20003` | DE | 19.91 Mbps | 785 ms |
+| 7 | 🇸🇪Elmoshy-13.33Mbps (VLESS/grpc) | `138.124.86.230:48115` | SE | 13.33 Mbps | 978 ms |
+| 8 | 🇸🇬Elmoshy-3.35Mbps (TROJAN/tcp) | `43.156.36.253:443` | SG | 3.35 Mbps | 1006 ms |
 
-## Test and configuration
+## Test method and limits
 
-The 10 latency-ranked endpoints established a TLS tunnel through Xray 1.8.24, and their exit countries were checked through those tunnels. Response latency is the median of three HTTPS time-to-first-byte (TTFB) samples from a 1-byte request through the same tunnel. This latency-only refresh did not run a throughput or 5 MB download test. The pinned `Elmoshy-A` node is checked each refresh but is not ranked by latency; this cycle's TCP check connected, but the available test path did not apply the URI's ECH setting, so its tunnel exit and response latency remain unverified. Measurements are from the test environment, not the user's device in Egypt, so actual device latency can differ. The ranked links use TLS with `sni=www.speedtest.com`, `allowInsecure=1`, and the Chrome fingerprint. The supported transports are TCP, WebSocket, and gRPC.
+The 8 external endpoints established their source-configured TLS tunnels through Xray 1.8.24 over TCP, WebSocket, or gRPC. The URI parameters, including SNI and any source-provided TLS flags, were retained; only the display-name fragment was changed to the verified exit-country flag and measured Mbps. Each exit country was checked through the tunnel using an HTTPS GeoIP request. Each node then completed three HTTPS TTFB samples through the same tunnel, and a fixed 5,000,000-byte HTTPS download from `https://speed.cloudflare.com/__down?bytes=5000000` was measured through the tunnel. A pass required at least 4,500,000 bytes and at least 1 Mbps.
 
-## Notes
+The three TTFB URLs were the same for the first seven nodes: `api.country.is`, `example.com`, and `www.speedtest.com`. The Singapore node used `example.com`, `www.speedtest.com`, and `www.gstatic.com/generate_204`. Ranking is strictly by measured download Mbps, not TTFB. The external source set was limited to SoliSpirit/v2ray-configs, Idolvpn/Automate-V2ray-Config-Collector, and morpheusadam/v2ray-config. The Idolvpn bundle contained only VMess entries, so none were eligible under the VLESS/Trojan client scope.
 
-These are free public endpoints operated by third parties. Their operators may observe or alter traffic. Avoid using them for sensitive accounts or information. Nodes can stop working or change latency without notice.
+This one-off cycle used 200 endpoint attempts total: 18 attempts made before the source change, whose results were not reused, and 182 attempts against the newly approved source set. Eight of those 182 passed; the rest failed a live tunnel, HTTPS, GeoIP, or throughput gate. Tests ran from the test runner, so speed and latency may differ on the user's device and network in Egypt.
+
+These are free public endpoints operated by third parties. Their operators may observe or alter traffic. Avoid using them for sensitive accounts or information. Nodes can stop working or change speed without notice.
